@@ -5,7 +5,8 @@
 - **Dev**: `pnpm dev` or `pnpm start`
 - **Build**: `pnpm build`
 - **Lint/Format**: `pnpm lint` (runs Prettier on ./src)
-- **Preview**: `pnpm preview`
+- **Preview**: `pnpm preview` (builds, then serves `dist/` with `wrangler dev`)
+- **Deploy**: automatic via Cloudflare Workers Builds on push to `master`
 - **No test suite configured**
 
 ## Code Style
@@ -17,9 +18,9 @@
 - **Naming**: camelCase for variables/functions, PascalCase for components
 - **Constants**: Use `as const` for readonly objects (see src/constants.ts)
 - **Astro**: Frontmatter first, then template; use semantic HTML and accessibility attributes
-- **Tailwind**: Use utility classes, extend theme in tailwind.config.cjs for custom colors
+- **Tailwind**: Use utility classes, extend the theme in src/styles/global.css
 - **No comments in code** unless documenting complex logic
 
 ## Stack
 
-Astro 5, TypeScript, Tailwind CSS, Cloudflare Pages deployment, astro-icon for icons
+Astro 7 (static output, no adapter), TypeScript, Tailwind CSS v4, astro-icon for icons. Hosted as a Cloudflare Worker with static assets (`wrangler.jsonc`), deployed by Workers Builds from GitHub. Dev shell via `nix develop` (Node 24, pnpm 10)
