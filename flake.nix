@@ -2,7 +2,7 @@
   description = "node";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/release-24.11";
+    nixpkgs.url = "github:nixos/nixpkgs/release-26.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -20,8 +20,8 @@
           name = "node";
 
           packages = [
-            pkgs.nodejs_22
-            pkgs.nodePackages.pnpm
+            pkgs.nodejs_24
+            pkgs.pnpm_10
           ];
         };
       }
